@@ -55,6 +55,8 @@ $("#loginForm").onsubmit = ev => { ev.preventDefault(); send(ev.target, async d 
   throw new Error("If that email has joined, your link is on its way. Check your spam folder too.");
 }); };
 
+if (C.video) { $("#watch").hidden = false; $("#howto").src = C.video; }
+
 // Countdown
 function tick() {
   const n = Math.max(0, Math.floor((END - Date.now()) / 1000)), v = [["days",n/86400|0],["hours",(n/3600|0)%24],["minutes",(n/60|0)%60],["seconds",n%60]];
@@ -101,7 +103,7 @@ function draw() {
       show((await call("details", { name, phone, creator:d.get("creator") === "yes" })).me); }); };
     return;
   }
-  const shared = Math.min(5, me.shares.length), steps = me.creator ? [me.account, me.bio, me.submitted, shared === 5] : [shared === 5];
+  const shared = Math.min(5, me.shares.length), steps = me.creator ? [me.account, me.bio, me.submitted] : [shared === 5];
   const pct = Math.round(steps.filter(Boolean).length / steps.length * 100);
   const tickBtn = (k,l) => `<button type="button" class="tick" data-task="${k}" aria-pressed="${!!me[k]}" aria-label="${l}">${me[k] ? "✓" : ""}</button>`;
   const creator = `<section class="card"><h2>My checklist</h2><div class="bar" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100" aria-label="Progress"><i style="width:${pct}%"></i></div>
@@ -113,7 +115,7 @@ function draw() {
       <div class="field"><label for="sprofile">My profile with the link in the bio</label><input id="sprofile" name="profile" inputmode="url" placeholder="tiktok.com/@yourname" maxlength="200"></div>
       <div class="more"><p><b>Extra chances.</b> Did you add the link to other profiles too? Each one is an extra entry.</p>${[1,2,3].map(n => `<div class="field"><label for="x${n}">Extra profile ${n}</label><input id="x${n}" name="x${n}" inputmode="url" placeholder="Optional" maxlength="200"></div>`).join("")}</div>
       <button class="btn" ${closed ? "disabled" : ""}>${closed ? "Entries are closed" : "Submit my entry"}</button><p class="err" role="alert"></p></form></li></ul>`}</section>`;
-  const share = `<section class="card sky"><h2>Share in 5 places</h2><p>If someone who joins through your link wins, you win too.</p><p class="mylink">${esc(link())}</p>
+  const share = `<section class="card sky"><h2>${me.creator ? "Bonus. Share and win again" : "Share in 5 places"}</h2><p>If someone who joins through your link wins, you win too.</p><p class="mylink">${esc(link())}</p>
     <div class="shares"><button type="button" id="copy">Copy link</button>${shareList().map(([n,u]) => `<a href="${esc(u)}" target="_blank" rel="noopener" data-share="${n}" class="${me.shares.includes(n) ? "done" : ""}">${n}<span>${me.shares.includes(n) ? "✓" : ""}</span></a>`).join("")}</div><p class="fine">${shared} of 5 done. Share where people know you, please do not spam.</p></section>
     <section class="card"><div class="nums"><div><b>${+me.joined || 0}</b>joined through you</div><div><b>${+me.done || 0}</b>finished their entry</div></div></section>`;
   body.innerHTML = me.creator ? creator + `<div class="stack">${share}</div>` : `<div class="stack">${share}</div><section class="card"><h2>Did a video reach 20,000 views?</h2><p>You can enter as a creator too.</p><button type="button" class="btn" id="becomeCreator">Enter as a creator</button><p class="err" role="alert"></p></section>`;
