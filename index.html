@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Creator Christmas Challenge</title>
+<meta name="claude:search" content="Landing page and entrant portal for a free Christmas challenge for AI video creators and animators. People join with an email, follow a checklist, submit their links and share a personal link. Yellow, cream and black, with a snowman drawn in four animation styles.">
+<meta name="description" content="Free for AI video creators and animators. List your animation style on Lumez, share the challenge and you could win from about $100 in prizes. Closes Monday 28 December, 6 PM GMT.">
+<meta property="og:title" content="Do you make animated videos? Win a Christmas prize.">
+<meta property="og:description" content="Free challenge with about $100 in prizes. Closes Monday 28 December, 6 PM GMT.">
+<meta property="og:image" content="https://norvorgloria.github.io/christmas/img/share.jpg">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the challenge</a>
+<div class="demo" id="demo" hidden>Preview. Nothing you type here is saved or sent.</div>
+<header class="top"><b>AI Creator Christmas Challenge</b><button type="button" class="link" id="openLogin">My portal</button></header>
+
+<main id="main">
+<div id="landing">
+<section class="hero"><div class="snow" aria-hidden="true"></div><div class="wrap two">
+  <div>
+    <h1>Do you make animated videos? Win a Christmas prize.</h1>
+    <p class="lead">Put your animation style on Lumez, share the challenge, and you could win from about $100 in prizes. It is free to enter.</p>
+    <form class="join" data-join novalidate>
+      <label for="email1">Your email</label>
+      <div class="row"><input id="email1" name="email" type="email" autocomplete="email" placeholder="you@example.com" required><button class="btn">Join the challenge</button></div>
+      <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <p class="err" role="alert"></p>
+      <p class="fine">Gloria will email you your portal link and a few reminders until it closes. You can stop them at any time.</p>
+    </form>
+    <div class="clock" role="timer" aria-label="Time left to enter"></div>
+  </div>
+  <div class="stage">
+    <div class="phone"><svg id="bigSnow" viewBox="0 0 180 300" role="img" aria-label="A snowman drawn in four animation styles"><use href="#s0"/></svg><span id="styleName">Flat cartoon</span></div>
+    <div class="thumbs" role="group" aria-label="Choose a style" id="thumbs"></div>
+    <p>One snowman, four styles. Which one is yours?</p>
+  </div>
+</div></section>
+
+<section class="prizes"><div class="wrap">
+  <h2>About $100 in prizes</h2>
+  <ul><li><svg viewBox="0 0 100 100" aria-hidden="true"><ellipse cx="50" cy="93" rx="34" ry="4" fill="#DDD6C6"/><rect x="20" y="24" width="60" height="58" rx="14" fill="#FFCE1F" stroke="#161616" stroke-width="5"/><path d="M50 36l5 12 12 5-12 5-5 12-5-12-12-5 12-5z" fill="#fff" stroke="#161616" stroke-width="4" stroke-linejoin="round"/></svg>Premium AI subscriptions</li><li><svg viewBox="0 0 100 100" aria-hidden="true"><ellipse cx="50" cy="93" rx="34" ry="4" fill="#DDD6C6"/><path d="M10 42l40-20 40 20-40 20z" fill="#9CC4FF" stroke="#161616" stroke-width="5" stroke-linejoin="round"/><path d="M28 52v20q22 14 44 0V52M90 43v22" fill="none" stroke="#161616" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>LinkedIn Visibility Academy programmes</li><li><svg viewBox="0 0 100 100" aria-hidden="true"><ellipse cx="50" cy="93" rx="34" ry="4" fill="#DDD6C6"/><path d="M14 34h72v12a9 9 0 0 0 0 18v12H14V64a9 9 0 0 0 0-18z" fill="#FF8F7A" stroke="#161616" stroke-width="5" stroke-linejoin="round"/><path d="M40 44v22M54 48h18M54 61h12" fill="none" stroke="#161616" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>Masterclass scholarships</li><li><svg viewBox="0 0 100 100" aria-hidden="true"><ellipse cx="50" cy="93" rx="34" ry="4" fill="#DDD6C6"/><path d="M16 80V60M38 80V48M60 80V36M82 80V22" fill="none" stroke="#161616" stroke-width="16" stroke-linecap="round"/><path d="M16 80V60M38 80V48M60 80V36M82 80V22" fill="none" stroke="#FFCE1F" stroke-width="7" stroke-linecap="round"/></svg>Resources to grow in 2027</li></ul><p class="lead" style="margin-top:18px">Winners are announced by the end of January, and prizes are sent to them after that.</p>
+</div></section>
+
+<section class="wrap block"><h2>How to enter</h2>
+  <ol class="steps">
+    <li><b>Join here</b><p>Leave your email and get your own portal. You can come back to it any time.</p></li>
+    <li><b>Open your free Lumez creator account</b><p>Lumez is a marketplace where animators sell the style of their videos. You need one animated video with 20,000 views or more.</p></li>
+    <li><b>Put your Lumez link in your bio</b><p>TikTok, Instagram or YouTube. Choose the one you use most, and leave it there for 4 weeks.</p></li>
+    <li><b>Submit both links</b><p>Paste them in your portal before Monday 28 December, 6 PM GMT.</p></li>
+  </ol>
+  <div class="rule"><svg viewBox="0 0 100 100" aria-hidden="true"><ellipse cx="50" cy="94" rx="34" ry="4" fill="#DDD6C6"/><rect x="16" y="20" width="68" height="66" rx="12" fill="#fff" stroke="#161616" stroke-width="5"/><path d="M16 40V32q0-12 12-12h44q12 0 12 12v8z" fill="#FFCE1F" stroke="#161616" stroke-width="5"/><path d="M34 12v14M66 12v14M34 62l11 11 22-22" fill="none" stroke="#161616" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  <div><p><b>Keep the link in your bio for at least 4 weeks</b>, until Monday 25 January 2027. Entries without it cannot win.</p><p><b>Want extra chances?</b> Add the link to more of your social media profiles. Each one is an extra entry in the draw.</p></div></div>
+</section>
+
+<section class="twice"><div class="wrap two">
+  <div><h2>If your friend wins, you win too</h2>
+  <p class="lead">Your portal gives you a personal link. Share it in 5 places where creators will be glad to see it. When someone who joined through you wins, you get a prize as well.</p>
+  <p class="lead"><b>No video with 20,000 views yet?</b> Join anyway and win by sharing.</p></div>
+  <svg viewBox="0 0 420 230" role="img" aria-label="You share your link, your friend joins and wins, and you both get a gift">
+    <path d="M112 118H300" stroke="#161616" stroke-width="5" stroke-dasharray="2 13" stroke-linecap="round"/>
+    <g id="pal"><circle cx="66" cy="92" r="32" fill="#8A4B2A"/><path d="M34 88a32 34 0 0 1 64 0q-16-12-32-12t-32 12" fill="#161616"/><path d="M54 100q12 11 24 0" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M18 178q0-46 48-46t48 46z" fill="#FFCE1F"/></g>
+    <g transform="translate(288)"><circle cx="66" cy="92" r="32" fill="#6B3A22"/><circle cx="66" cy="56" r="19" fill="#161616"/><path d="M34 90a32 32 0 0 1 64 0q-32-20-64 0" fill="#161616"/><path d="M54 100q12 11 24 0" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M18 178q0-46 48-46t48 46z" fill="#E5484D"/></g>
+    <g id="gift"><rect x="40" y="172" width="52" height="42" rx="5" fill="#FFC93C"/><path d="M66 172v42M36 184h60" stroke="#E5484D" stroke-width="8"/><path d="M66 172q-24-4-17-17t17 17q24-4 17-17t-17 17" fill="none" stroke="#E5484D" stroke-width="6"/></g>
+    <use href="#gift" x="288"/>
+    <text x="206" y="98" text-anchor="middle">your link</text>
+    <text x="66" y="40" text-anchor="middle">You</text><text x="354" y="28" text-anchor="middle">Your friend</text>
+  </svg>
+</div></section>
+
+<section class="wrap two gloria">
+  <img src="img/gloria.webp" width="888" height="698" alt="Gloria Norvor smiling in a blue coat">
+  <div><h2>Hi, I am Gloria</h2>
+  <p class="lead">I coach people to be seen online, and I love what African creators and creators everywhere are making with AI. I am running this challenge so more of you get paid for the style you already have.</p>
+  <p class="lead">Give somebody this opportunity this Christmas.</p></div>
+</section>
+
+<section class="wrap block faq"><h2>Good to know</h2>
+  <details><summary>Who runs this challenge?</summary><p>Gloria Norvor runs it and provides the prizes. She is bringing creators to Lumez as part of a work sample for the company. Lumez does not run or sponsor the challenge, and Gloria earns no commission when you sign up.</p></details>
+  <details><summary>What does Lumez cost?</summary><p>A creator account is free. Lumez says it keeps 20% when you sell a style, and you set the price.</p></details>
+  <details><summary>What am I agreeing to on Lumez?</summary><p>You allow Lumez to deliver your style folder to buyers and show clips of your videos. You keep your rights and can sell your style elsewhere. If you delete your account later, people who already bought your style can keep using it. Please read the <a href="https://lumez.app/legal/agb?lang=en">Lumez terms</a> before you list anything.</p></details>
+  <details><summary>Can I list any style?</summary><p>Only your own. Do not list characters, brands or styles that belong to someone else.</p></details>
+  <details><summary>How are winners chosen?</summary><p>After the 4 weeks, Gloria checks that your Lumez link is still in your bio, then draws the winners at random. Each extra profile with the link gives you one extra entry. Winners are announced by the end of January and hear by email, and their prizes are sent to them.</p></details>
+  <details><summary>What happens to my details?</summary><p>Your email and WhatsApp number are used for this challenge only. Email admin@glorianorvor.com to have them deleted.</p></details>
+</section>
+
+<section class="last"><div class="wrap"><h2>Closes Monday at 6 PM GMT</h2>
+  <form class="join" data-join novalidate><label for="email2">Your email</label><div class="row"><input id="email2" name="email" type="email" autocomplete="email" placeholder="you@example.com" required><button class="btn">Join the challenge</button></div><input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true"><p class="err" role="alert"></p></form>
+</div></section>
+</div>
+
+<div id="portal" hidden>
+  <section class="phead"><div class="wrap"><h1 id="hello" tabindex="-1">Welcome</h1><p class="lead" id="psub"></p><div class="clock" role="timer" aria-label="Time left to enter"></div></div></section>
+  <div class="wrap pgrid" id="pbody"></div>
+</div>
+</main>
+
+<footer><div class="wrap"><p>This challenge is run by Gloria Norvor as part of a work sample for Lumez. Lumez does not run or sponsor it.</p><p><a href="https://wa.me/233538860811">Questions? WhatsApp Gloria on +233 538 860 811</a></p></div></footer>
+
+<dialog id="login" aria-labelledby="lt"><form id="loginForm" novalidate><h2 id="lt">Open my portal</h2><p>Type the email you joined with and we will send your private link.</p><label for="email3">Your email</label><input id="email3" name="email" type="email" autocomplete="email" required><p class="err" role="alert"></p><div class="row"><button class="btn">Send my link</button><button type="button" class="link" id="closeLogin">Close</button></div></form></dialog>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="s0" viewBox="0 0 180 300"><rect width="180" height="300" fill="#9ED4FF"/><circle cx="140" cy="48" r="20" fill="#FFF3C4"/><path d="M0 236q90-34 180 0v64H0z" fill="#fff"/><circle cx="90" cy="206" r="50" fill="#fff"/><circle cx="90" cy="206" r="50" fill="#D7ECFF" clip-path="inset(0 0 0 62%)"/><circle cx="90" cy="130" r="36" fill="#fff"/><path d="M58 146q32 20 64 0l4 14q-36 22-72 0z" fill="#E5484D"/><path d="M108 158l16 36-16 6-12-38z" fill="#C93439"/><path d="M58 104h64v-9H58z" fill="#161616"/><path d="M70 96l3-38h34l3 38z" fill="#161616"/><path d="M71 86h38v10H70z" fill="#FFC93C"/><circle cx="78" cy="124" r="5" fill="#161616"/><circle cx="102" cy="124" r="5" fill="#161616"/><path d="M90 130l30 7-30 5z" fill="#FF8A3D"/><circle cx="90" cy="190" r="4.5" fill="#161616"/><circle cx="90" cy="212" r="4.5" fill="#161616"/><path d="M44 190L16 160m8 9l-12 2M136 190l28-32m-8 9l12 1" stroke="#7A4A2A" stroke-width="6" stroke-linecap="round"/></symbol>
+<symbol id="s1" viewBox="0 0 180 300"><rect width="180" height="300" fill="#fff"/><g fill="none" stroke="#161616" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 254q42-9 80-3t82-4"/><path d="M88 156c-34 0-50 24-48 51s25 47 51 46 49-22 48-50-19-48-52-46"/><path d="M92 95c-22-1-37 15-37 35s16 34 36 34 36-15 35-35-14-35-36-33"/><path d="M55 102l70-3M69 99l2-38 37-2 3 38M70 86l40-2"/><path d="M76 121l2 8M102 120l1 8M89 132l31 6-30 5M74 148q16 9 32-1M88 186l4 6m0-6l-4 6M88 208l4 6m0-6l-4 6M44 190L15 162m9 10l-13 1M137 188l28-30m-9 9l13 2"/><path d="M20 40l6 6m0-6l-6 6M152 80l6 6m0-6l-6 6M30 100l5 5m0-5l-5 5M146 30l6 6m0-6l-6 6"/></g></symbol>
+<symbol id="s2" viewBox="0 0 180 300"><rect width="180" height="300" fill="#161616"/><g id="px" shape-rendering="crispEdges"></g></symbol>
+<symbol id="s3" viewBox="0 0 180 300"><rect width="180" height="300" fill="#FFC93C"/><path d="M0 240l60-26 70 18 50-22v90H0z" fill="#fff"/><g fill="#0002"><path d="M54 172l44-13 42 18 10 44-24 36-52 5-34-27-4-38z"/><path d="M64 106l30-12 30 14 7 30-18 24-36 3-22-24z"/></g><path d="M48 166l44-13 42 18 10 44-24 36-52 5-34-27-4-38z" fill="#fff"/><path d="M58 100l30-12 30 14 7 30-18 24-36 3-22-24z" fill="#F4F8FF"/><path d="M52 100l74-6 1 11-74 6z" fill="#2448D8"/><path d="M68 98l-4-42 42-4 5 42z" fill="#2448D8"/><path d="M66 82l44-4 1 10-44 4z" fill="#E5484D"/><path d="M52 148l72-6 4 16-74 8z" fill="#E5484D"/><path d="M112 156l22 40-18 6-16-42z" fill="#E5484D"/><path d="M72 116l9-2 1 9-9 2zM98 114l9-2 1 9-9 2z" fill="#161616"/><path d="M86 126l36 10-34 6z" fill="#FF8A3D"/><path d="M88 188l9-2 1 9-9 2zM90 210l9-2 1 9-9 2z" fill="#161616"/><path d="M42 190L10 158l6-4 30 28zM136 188l28-34 5 5-28 36z" fill="#7A4A2A"/></symbol>
+</defs></svg>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
