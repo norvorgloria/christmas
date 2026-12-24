@@ -18,6 +18,8 @@ const COPY = {
 
 function setup() {
   const sh = sheet_();
+  view_('Sign ups', '=QUERY(Entries!A:T,"select A,C,B,D,E,K,M where B is not null order by A desc",1)');
+  view_('Submissions', '=QUERY(Entries!A:T,"select K,C,B,D,I,J,R,S where I is not null order by K desc",1)');
   ScriptApp.getProjectTriggers().filter(t => t.getHandlerFunction() === 'remind').forEach(t => ScriptApp.deleteTrigger(t));
   ScriptApp.newTrigger('remind').timeBased().everyMinutes(15).create();
   Logger.log('Ready. Emails left today: ' + MailApp.getRemainingDailyQuota() + '. Sheet: ' + sh.getParent().getUrl());
@@ -26,6 +28,11 @@ function sheet_() {
   const ss = SpreadsheetApp.getActive(); let sh = ss.getSheetByName('Entries');
   if (!sh) { sh = ss.insertSheet('Entries'); sh.appendRow(HEAD); sh.setFrozenRows(1); sh.getRange('A1:T1').setFontWeight('bold'); sh.getRange('B:P').setNumberFormat('@'); }
   return sh;
+}
+/** Easy reading tabs. They fill themselves from Entries. */
+function view_(name, formula) {
+  const ss = SpreadsheetApp.getActive(), v = ss.getSheetByName(name) || ss.insertSheet(name);
+  v.getRange('A1').setFormula(formula); v.setFrozenRows(1); v.getRange('A1:H1').setFontWeight('bold'); v.setColumnWidths(1, 8, 190);
 }
 const rows_ = sh => sh.getDataRange().getValues();
 const clean_ = (s, n) => { s = String(s == null ? '' : s).replace(/[\u0000-\u001f]/g, ' ').trim().slice(0, n); return /^[=+\-@]/.test(s) ? "'" + s : s; };
