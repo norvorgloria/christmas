@@ -2,6 +2,7 @@
  *  First time: choose "setup" at the top, press Run, then Allow. */
 const SITE = 'https://norvorgloria.github.io/christmas/';
 const ADMIN = 'admin@glorianorvor.com';
+const API = 'https://script.google.com/macros/s/AKfycbzItMRW8363RkmlbHDTXYFsNtg2GhESddYD1M2DNd9COfQZ6cgmaT9runkyA5MdfMH4Mg/exec';
 const DEADLINE = new Date('2026-12-28T18:00:00Z');
 const HEAD = ['Joined','Email','Name','WhatsApp','Creator','Account','Bio','Shares','Lumez link','Profile link','Submitted','Code','Invited by','Key','Reminders','Stopped','WhatsApp nudge','Extra profiles','Extra entries','Checked 25 January'];
 const COL = HEAD.reduce((o, h, i) => (o[h] = i, o), {});
@@ -101,7 +102,7 @@ function nudge_(sh, row, r) {
 
 // Emails
 function mail_(r, subject, paras, button) {
-  const link = SITE + '#k=' + r[COL.Key], stop = ScriptApp.getService().getUrl() + '?stop=' + r[COL.Key];
+  const link = SITE + '#k=' + r[COL.Key], stop = API + '?stop=' + r[COL.Key];
   const first = String(r[COL.Name]).replace(/^'/, '').split(' ')[0], hi = first ? 'Hi ' + first + ',' : 'Hey friend,';
   const text = [hi].concat(paras, button + ': ' + link, 'Gloria', 'Stop these reminders: ' + stop).join('\n\n');
   const html = '<div style="font:17px/1.6 Arial,sans-serif;color:#161616;max-width:560px"><p>' + html_(hi) + '</p>' + paras.map(p => '<p>' + html_(p) + '</p>').join('') +
@@ -119,7 +120,8 @@ function submitted_(r, all) {
   mail_(r, 'I have your entry', ['Your links are in.', 'Please keep your Lumez link in your bio for at least 4 weeks, until Monday 25 January 2027. I will check before the draw, and entries without it cannot win.', 'Winners are announced by the end of January. If you win, I will email you and send your prize.', 'You have a second way to win. Share your personal link, and if someone who joins through it wins, you get a prize too.'], 'Get my sharing link');
   const host = all.find((x, i) => i && x[COL.Code] === r[COL['Invited by']] && r[COL['Invited by']]);
   if (host && !host[COL.Stopped]) mailSafe_(() => mail_(host, 'Someone you invited just finished', ['A person who joined through your link has submitted their entry.', 'If they win, you win too.'], 'See my portal'));
-  mailSafe_(() => MailApp.sendEmail(ADMIN, 'New challenge entry: ' + r[COL.Name], 'Lumez link: ' + r[COL['Lumez link']] + '\nProfile: ' + r[COL['Profile link']] + '\n\nPlease check that the Lumez link is in the bio, and check it again after 25 January before you draw the winners.\n' + SpreadsheetApp.getActive().getUrl()));
+  mailSafe_(() => MailApp.sendEmail({ to: ADMIN, name: 'Christmas Challenge', subject: String(r[COL.Name]).replace(/^'/, '') + ' has finished their entry',
+    body: 'Hi Gloria,\n\n' + String(r[COL.Name]).replace(/^'/, '') + ' has just finished their Christmas Challenge entry. You can see both links in the Submissions tab of your sheet.\n\nPlease check that the Lumez link is in their bio, and check it again after 25 January before you draw the winners.\n\n' + SpreadsheetApp.getActive().getUrl() }));
 }
 /** Runs every 15 minutes. Sends each reminder once, only to people who still have something to do. */
 function remind(now) {
@@ -159,7 +161,7 @@ function message_(r, id) {
 function doGet(e) {
   const k = e && e.parameter && e.parameter.stop; if (!k) return HtmlService.createHtmlOutput('The challenge is running.');
   const page = t => HtmlService.createHtmlOutput('<div style="font:20px Arial;padding:40px;max-width:520px">' + t + '</div>');
-  if (e.parameter.go !== '1') return page('<p>Stop reminders for this challenge?</p><p><a href="' + ScriptApp.getService().getUrl() + '?stop=' + encodeURIComponent(k) + '&go=1" target="_top">Yes, stop them</a></p>');
+  if (e.parameter.go !== '1') return page('<p>Stop reminders for this challenge?</p><p><a href="' + API + '?stop=' + encodeURIComponent(k) + '&go=1" target="_top">Yes, stop them</a></p>');
   const sh = sheet_(), i = rows_(sh).findIndex((r, j) => j && r[COL.Key] === k); if (i > 0) sh.getRange(i + 1, COL.Stopped + 1).setValue('yes');
   return page('Done. You will not get any more reminders.');
 }
