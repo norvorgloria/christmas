@@ -52,7 +52,7 @@ function doPost(e) {
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) throw Error('Please type a full email address.');
       const row = all.findIndex((r, i) => i && r[COL.Email] === email);
       if (row > 0) { sendLink_(all[row]); return out_({ ok: true, existing: true }); }
-      if (d.action === 'link') return out_({ ok: true });
+      if (d.action === 'link') return out_({ ok: true, missing: true });
       if (closed) throw Error('Entries are closed.');
       const code = Utilities.getUuid().replace(/\W/g, '').slice(0, 6).toUpperCase(), key = Utilities.getUuid();
       const ref = all.some((r, i) => i && r[COL.Code] === d.ref) ? d.ref : '';
@@ -111,7 +111,7 @@ function mail_(r, subject, paras, button) {
   MailApp.sendEmail({ to: r[COL.Email], subject, body: text, htmlBody: html, name: 'Gloria Norvor', replyTo: ADMIN });
 }
 function mailSafe_(fn) { try { fn(); } catch (e) { console.error(e); } }
-function welcome_(r) { mail_(r, 'You are in. Here is your portal', ['I am so glad you joined the AI Creator Christmas Challenge.', 'This button opens your own portal. Come back to it any time to finish your steps, submit your links and share your personal link.', 'Everything closes on Monday 28 December at 6 PM GMT.'], 'Open my portal'); }
+function welcome_(r) { mail_(r, 'You are in. Here is your portal', ['I am so glad you joined the AI Creator Christmas Challenge.', 'This button opens your own portal. Keep this email, because it is how you come back to submit your links.', 'When you open your Lumez account, Lumez will send you a separate email that leads to their site. Follow their steps, then come back here and submit your links.', 'Everything closes on Monday 28 December at 6 PM GMT.'], 'Open my portal'); }
 function sendLink_(r) {
   const c = CacheService.getScriptCache(), k = 'l' + r[COL.Key]; if (c.get(k)) return; c.put(k, '1', 300);
   mailSafe_(() => mail_(r, 'Your portal link', ['Here is the link to your challenge portal.'], 'Open my portal'));

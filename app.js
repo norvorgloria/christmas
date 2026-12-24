@@ -38,21 +38,29 @@ if (/^[A-Z0-9]{4,10}$/i.test(params.get("r") || "")) store.set("aicc_ref", param
 $$("[data-join]").forEach(f => f.addEventListener("submit", ev => { ev.preventDefault(); send(f, async d => {
   const email = String(d.get("email")).trim().toLowerCase();
   if (!goodEmail(email)) throw new Error("Please type a full email address, like you@example.com.");
-  const r = await call("join", { email, website:d.get("website"), ref:store.get("aicc_ref") || "" });
-  if (r.existing) { openLogin(email, "You have already joined. We have just emailed you your portal link."); return; }
-  key = r.key; if (!demo) store.set(KEY, key); show(r.me);
+  await join(email, d.get("website"));
 }); }));
 
-const dlg = $("#login");
-function openLogin(email = "", note = "") { $("#email3").value = email; $(".err", dlg).textContent = note; dlg.showModal(); }
+const dlg = $("#login"), say = (t, good) => { const e = $(".err", dlg); e.textContent = t; e.classList.toggle("good", !!good); };
+let joinNow = false;
+function mode(join) { joinNow = join; $("#loginGo").textContent = join ? "Join with this email" : "Open my portal"; }
+function openLogin(email = "", note = "", good = false) { $("#email3").value = email; mode(false); say(note, good); if (!dlg.open) dlg.showModal(); }
 $("#openLogin").onclick = () => me ? show(me) : openLogin();
 $("#closeLogin").onclick = () => dlg.close();
+$("#email3").oninput = () => { mode(false); say(""); };
+async function join(email, website = "") {
+  const r = await call("join", { email, website, ref:store.get("aicc_ref") || "" });
+  if (r.existing) { openLogin(email, "You have already joined. We have just emailed your portal link. The email is from Gloria Norvor. Check your spam folder too.", true); return; }
+  key = r.key; if (!demo) store.set(KEY, key); if (dlg.open) dlg.close(); show(r.me);
+}
 $("#loginForm").onsubmit = ev => { ev.preventDefault(); send(ev.target, async d => {
-  const email = String(d.get("email")).trim().toLowerCase();
+  const email = String(d.get("email")).trim().toLowerCase(); say("");
   if (!goodEmail(email)) throw new Error("Please type a full email address.");
   if (demo) throw new Error("This is a preview, so no email is sent. Join the challenge to see the portal.");
-  await call("link", { email });
-  throw new Error("If that email has joined, your link is on its way. Check your spam folder too.");
+  if (joinNow) return join(email);
+  const r = await call("link", { email });
+  if (r.missing) { mode(true); say("This email has not joined the challenge yet. A Lumez account is separate. Press the button to join, and your portal opens straight away."); }
+  else say("We have emailed your portal link. The email is from Gloria Norvor. Check your spam folder too.", true);
 }); };
 
 if (C.video) { $("#watch").hidden = false; $("#howto").src = C.video; }
@@ -108,8 +116,8 @@ function draw() {
   const tickBtn = (k,l) => `<button type="button" class="tick" data-task="${k}" aria-pressed="${!!me[k]}" aria-label="${l}">${me[k] ? "✓" : ""}</button>`;
   const creator = `<section class="card"><h2>My checklist</h2><div class="bar" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100" aria-label="Progress"><i style="width:${pct}%"></i></div>
     ${me.submitted ? `<p class="lead"><b>We have your links.</b> Now keep your Lumez link in your bio until Monday 25 January 2027. Winners are announced by the end of January.</p><p>You have <b>${1 + (+me.extra || 0)}</b> ${me.extra ? "entries" : "entry"} in the draw.</p>` : `<ul class="todo">
-    <li>${tickBtn("account","Mark account as opened")}<div><b>Open your free Lumez creator account</b><p>Sign up with your channel link, then choose your most viewed animated video.</p><a class="btn" href="${C.lumezSignup}" target="_blank" rel="noopener">Go to Lumez</a></div></li>
-    <li>${tickBtn("bio","Mark bio link as added")}<div><b>Put your Lumez link in your bio</b><p>It looks like lumez.app/yourname. Add it on TikTok, Instagram or YouTube, and keep it there for at least 4 weeks.</p></div></li>
+    <li>${tickBtn("account","Mark account as opened")}<div><b>Open your free Lumez creator account</b><p>Sign up with your channel link, then choose your most viewed animated video.</p><p><b>Lumez will email you from their own site. When you finish there, come back to this portal to submit.</b></p><a class="btn" href="${C.lumezSignup}" target="_blank" rel="noopener">Go to Lumez</a></div></li>
+    <li>${tickBtn("bio","Mark bio link as added")}<div><b>Put your Lumez link in your bio</b><p>It looks like lumez.app/yourname, and it is in the email Lumez sends you. Add it on TikTok, Instagram or YouTube, and keep it there for at least 4 weeks.</p></div></li>
     <li><span class="tick" aria-hidden="true"></span><form id="submit" novalidate><b>Submit both links</b>
       <div class="field"><label for="slumez">My Lumez link</label><input id="slumez" name="lumez" inputmode="url" placeholder="lumez.app/yourname" maxlength="200"></div>
       <div class="field"><label for="sprofile">My profile with the link in the bio</label><input id="sprofile" name="profile" inputmode="url" placeholder="tiktok.com/@yourname" maxlength="200"></div>
