@@ -14,7 +14,7 @@
 <link rel="icon" href="img/icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..108,400..800&display=swap">
-<link rel="stylesheet" href="style.css?v=4">
+<link rel="stylesheet" href="style.css?v=5">
 </head>
 <body>
 <a class="skip" href="#main">Skip to the challenge</a>
@@ -34,6 +34,7 @@
       <p class="err" role="alert"></p>
       <p class="fine">Gloria will email you your portal link and a few reminders until it closes. You can stop them at any time.</p>
     </form>
+    <button type="button" class="play" data-watch><i aria-hidden="true"></i>Watch the video first</button>
     <div class="clock" role="timer" aria-label="Time left to enter"></div>
   </div>
   <div class="stage">
@@ -43,11 +44,11 @@
   </div>
 </div></section>
 
+<section class="wrap watch" id="watch" hidden><h2>Watch this first</h2><p class="lead">It takes less than a minute and shows you every step.</p><video id="howto" poster="poster.jpg" controls playsinline preload="none"></video></section>
+
 <section class="wrap block what"><h2>What is this?</h2>
   <div class="path"><div><b>You made an animated video</b><p>People watched it and liked how it looks.</p></div><i aria-hidden="true"></i><div><b>Lumez sells that look for you</b><p>Lumez is a marketplace for animation styles. Buyers pay to make their own videos in your style.</p></div><i aria-hidden="true"></i><div><b>You earn from every sale</b><p>You set the price, and Lumez keeps 20%. A creator account is free.</p></div></div>
 </section>
-
-<section class="wrap watch" id="watch" hidden><h2>Watch how to do it</h2><video id="howto" poster="poster.jpg" controls playsinline preload="none"></video></section>
 
 <section class="wrap block"><h2>How to enter</h2>
   <ol class="steps">
@@ -109,6 +110,13 @@
 
 <footer><div class="wrap"><p>This challenge is run by Gloria Norvor as part of a work sample for Lumez. Lumez does not run or sponsor it.</p><p><a href="https://wa.me/233538860811">Questions? WhatsApp Gloria on +233 538 860 811</a></p></div></footer>
 
+<dialog id="first" aria-labelledby="ft"><div class="fhead"><h2 id="ft">Watch this first</h2><button type="button" class="x" id="closeFirst" aria-label="Close the video">&#10005;</button></div>
+<p>It shows you how to enter in less than a minute.</p>
+<div class="screen"><video id="firstVid" muted playsinline preload="auto"></video></div>
+<button type="button" id="sound"><i aria-hidden="true"></i>Tap to play with sound</button>
+<form class="join" data-join novalidate><label for="email4">Ready? Type your email to join</label><div class="row"><input id="email4" name="email" type="email" autocomplete="email" placeholder="you@example.com" required><button class="btn">Join the challenge</button></div><input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true"><p class="err" role="alert"></p></form>
+<button type="button" class="link" id="firstPortal">I have already joined</button></dialog>
+
 <dialog id="login" aria-labelledby="lt"><form id="loginForm" novalidate><h2 id="lt">Open my portal</h2><p>Type the email you used to join this challenge. Your Lumez login does not work here.</p><label for="email3">Your email</label><input id="email3" name="email" type="email" autocomplete="email" required><p class="err" role="alert"></p><div class="row"><button class="btn" id="loginGo">Open my portal</button><button type="button" class="link" id="closeLogin">Close</button></div></form></dialog>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -117,7 +125,7 @@
 <symbol id="s2" viewBox="0 0 180 300"><rect width="180" height="300" fill="#161616"/><g id="px" shape-rendering="crispEdges"></g></symbol>
 <symbol id="s3" viewBox="0 0 180 300"><rect width="180" height="300" fill="#FFC93C"/><path d="M0 240l60-26 70 18 50-22v90H0z" fill="#fff"/><g fill="#0002"><path d="M54 172l44-13 42 18 10 44-24 36-52 5-34-27-4-38z"/><path d="M64 106l30-12 30 14 7 30-18 24-36 3-22-24z"/></g><path d="M48 166l44-13 42 18 10 44-24 36-52 5-34-27-4-38z" fill="#fff"/><path d="M58 100l30-12 30 14 7 30-18 24-36 3-22-24z" fill="#F4F8FF"/><path d="M52 100l74-6 1 11-74 6z" fill="#2448D8"/><path d="M68 98l-4-42 42-4 5 42z" fill="#2448D8"/><path d="M66 82l44-4 1 10-44 4z" fill="#E5484D"/><path d="M52 148l72-6 4 16-74 8z" fill="#E5484D"/><path d="M112 156l22 40-18 6-16-42z" fill="#E5484D"/><path d="M72 116l9-2 1 9-9 2zM98 114l9-2 1 9-9 2z" fill="#161616"/><path d="M86 126l36 10-34 6z" fill="#FF8A3D"/><path d="M88 188l9-2 1 9-9 2zM90 210l9-2 1 9-9 2z" fill="#161616"/><path d="M42 190L10 158l6-4 30 28zM136 188l28-34 5 5-28 36z" fill="#7A4A2A"/></symbol>
 </defs></svg>
-<script src="config.js?v=4"></script>
-<script src="app.js?v=4"></script>
+<script src="config.js?v=5"></script>
+<script src="app.js?v=5"></script>
 </body>
 </html>

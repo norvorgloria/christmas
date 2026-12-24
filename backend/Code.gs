@@ -108,15 +108,16 @@ function mail_(r, subject, paras, button, lumez) {
   const link = SITE + '#k=' + r[COL.Key], stop = API + '?stop=' + r[COL.Key];
   const first = String(r[COL.Name]).replace(/^'/, '').split(' ')[0], hi = first ? 'Hi ' + first + ',' : 'Hey friend,';
   const text = [hi].concat(paras, lumez ? ['Create my Lumez account: ' + LUMEZ, 'When you finish, come back to your portal and submit your links.'] : [], button + ': ' + link, 'Gloria', 'Stop these reminders: ' + stop).join('\n\n');
-  const html = '<div style="font:17px/1.6 Arial,sans-serif;color:#161616;max-width:560px"><p>' + html_(hi) + '</p>' + paras.map(p => '<p>' + html_(p) + '</p>').join('') +
+  const html = '<div style="font:17px/1.6 Arial,sans-serif;color:#161616;max-width:560px"><p>' + html_(hi) + '</p>' + paras.map(p => '<p>' + html_(p).replace(html_(SITE + '#watch'), '<a href="' + SITE + '#watch" style="color:#161616;font-weight:bold">Watch the video</a>') + '</p>').join('') +
     (lumez ? '<p style="margin:26px 0 14px"><a href="' + LUMEZ + '" style="background:#161616;color:#ffffff;font-weight:bold;text-decoration:none;padding:15px 24px;border-radius:10px;display:inline-block">Create my Lumez account</a></p><p>When you finish, come back to your portal and submit your links.</p>' : '') +
     '<p style="margin:26px 0"><a href="' + link + '" style="background:#FFCE1F;color:#161616;font-weight:bold;text-decoration:none;padding:15px 24px;border-radius:10px;display:inline-block">' + html_(button) + '</a></p><p>Gloria</p>' +
     '<p style="font-size:13px;color:#5b6480">This link is private to you. You joined the AI Creator Christmas Challenge, run by Gloria Norvor. <a href="' + stop + '" style="color:#5b6480">Stop these reminders</a></p></div>';
   MailApp.sendEmail({ to: r[COL.Email], subject, body: text, htmlBody: html, name: 'Gloria Norvor', replyTo: ADMIN });
 }
+const VIDEO = 'Please watch the video first. It takes less than a minute and shows you every step. ' + SITE + '#watch';
 const HOW = 'Do you need a Lumez account? It is free. The button below opens their login page. Press Create account at the bottom, then choose where you post and add your channel name, your email and a password.';
 function mailSafe_(fn) { try { fn(); } catch (e) { console.error(e); } }
-function welcome_(r) { mail_(r, 'You are in. Here is your portal', ['I am so glad you joined the AI Creator Christmas Challenge.', 'This button opens your own portal. Keep this email, because it is how you come back to submit your links.', 'When you open your Lumez account, Lumez will send you a separate email that leads to their site. Follow their steps, then come back here and submit your links.', 'Everything closes on Monday 28 December at 6 PM GMT.', HOW], 'Open my portal', true); }
+function welcome_(r) { mail_(r, 'You are in. Here is your portal', ['I am so glad you joined the AI Creator Christmas Challenge.', VIDEO, 'This button opens your own portal. Keep this email, because it is how you come back to submit your links.', 'When you open your Lumez account, Lumez will send you a separate email that leads to their site. Follow their steps, then come back here and submit your links.', 'Everything closes on Monday 28 December at 6 PM GMT.', HOW], 'Open my portal', true); }
 function sendLink_(r) {
   const c = CacheService.getScriptCache(), k = 'l' + r[COL.Key]; if (c.get(k)) return; c.put(k, '1', 300);
   mailSafe_(() => mail_(r, 'Your portal link', ['Here is the link to your challenge portal.'], 'Open my portal'));
@@ -161,7 +162,7 @@ function message_(r, id) {
   const c = COPY[id];
   if (!r[COL.Name]) return [c[0], [c[1], 'You left your email but have not opened your portal yet. It takes two quick questions.'], 'Finish joining'];
   if (!yes_(r[COL.Creator])) return [c[0], [c[1], 'You chose to win by sharing. Send your personal link to creators you know, and if one of them wins, you win too.'], 'Share my link'];
-  if (!yes_(r[COL.Account])) return [c[0], [c[1], HOW, 'Have you already created it? Open your portal and tick the first step.'], 'Open my portal', true];
+  if (!yes_(r[COL.Account])) return [c[0], [c[1], VIDEO, HOW, 'Have you already created it? Open your portal and tick the first step.'], 'Open my portal', true];
   const next = !yes_(r[COL.Bio]) ? 'Your next step is to put your Lumez link in your bio.' : 'You only have to paste your two links and press submit.';
   return [c[0], [c[1], next], 'Finish my entry'];
 }

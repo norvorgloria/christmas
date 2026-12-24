@@ -44,14 +44,14 @@ $$("[data-join]").forEach(f => f.addEventListener("submit", ev => { ev.preventDe
 const dlg = $("#login"), say = (t, good) => { const e = $(".err", dlg); e.textContent = t; e.classList.toggle("good", !!good); };
 let joinNow = false;
 function mode(join) { joinNow = join; $("#loginGo").textContent = join ? "Join with this email" : "Open my portal"; }
-function openLogin(email = "", note = "", good = false) { $("#email3").value = email; mode(false); say(note, good); if (!dlg.open) dlg.showModal(); }
+function openLogin(email = "", note = "", good = false) { if (first.open) first.close(); $("#email3").value = email; mode(false); say(note, good); if (!dlg.open) dlg.showModal(); }
 $("#openLogin").onclick = () => me ? show(me) : openLogin();
 $("#closeLogin").onclick = () => dlg.close();
 $("#email3").oninput = () => { mode(false); say(""); };
 async function join(email, website = "") {
   const r = await call("join", { email, website, ref:store.get("aicc_ref") || "" });
   if (r.existing) { openLogin(email, "You have already joined. We have just emailed your portal link. The email is from Gloria Norvor. Check your spam folder too.", true); return; }
-  key = r.key; if (!demo) store.set(KEY, key); if (dlg.open) dlg.close(); show(r.me);
+  key = r.key; if (!demo) store.set(KEY, key); if (dlg.open) dlg.close(); if (first.open) first.close(); show(r.me);
 }
 $("#loginForm").onsubmit = ev => { ev.preventDefault(); send(ev.target, async d => {
   const email = String(d.get("email")).trim().toLowerCase(); say("");
@@ -63,7 +63,16 @@ $("#loginForm").onsubmit = ev => { ev.preventDefault(); send(ev.target, async d 
   else say("We have emailed your portal link. The email is from Gloria Norvor. Check your spam folder too.", true);
 }); };
 
-if (C.video) { $("#watch").hidden = false; $("#howto").src = C.video; }
+// The video opens by itself for everyone who lands here. Phones block sound until a tap, so it starts silent with captions.
+const first = $("#first"), vid = $("#firstVid"), phone = matchMedia("(max-width:700px)").matches, file = phone && C.videoPhone ? C.videoPhone : C.video, poster = phone ? "poster2.jpg" : "poster.jpg";
+function watch() { if (!C.video || first.open) return; $("#howto").pause(); vid.currentTime = 0; vid.muted = true; $("#sound").hidden = false; first.showModal(); $("#sound").focus({ preventScroll:true }); vid.play().catch(() => {}); }
+if (C.video) { $("#watch").hidden = false; $("#howto").src = vid.src = file; $("#howto").poster = vid.poster = poster; }
+$("#sound").onclick = () => { vid.muted = false; vid.currentTime = 0; vid.controls = true; $("#sound").hidden = true; vid.play().catch(() => {}); };
+vid.onclick = () => { if (vid.muted) $("#sound").click(); };
+vid.onvolumechange = () => { if (!vid.muted) $("#sound").hidden = true; };
+first.onclose = () => vid.pause(); $("#closeFirst").onclick = () => first.close();
+$("#firstPortal").onclick = () => { first.close(); openLogin(); };
+document.addEventListener("click", e => { if (e.target.closest("[data-watch]")) watch(); });
 
 // Countdown
 function tick() {
@@ -114,7 +123,7 @@ function draw() {
   const shared = Math.min(5, me.shares.length), steps = me.creator ? [me.account, me.bio, me.submitted] : [shared === 5];
   const pct = Math.round(steps.filter(Boolean).length / steps.length * 100);
   const tickBtn = (k,l) => `<button type="button" class="tick" data-task="${k}" aria-pressed="${!!me[k]}" aria-label="${l}">${me[k] ? "✓" : ""}</button>`;
-  const creator = `<section class="card"><h2>My checklist</h2><div class="bar" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100" aria-label="Progress"><i style="width:${pct}%"></i></div>
+  const creator = `<section class="card"><h2>My checklist</h2><button type="button" class="play small" data-watch><i aria-hidden="true"></i>Watch how to do it</button><div class="bar" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100" aria-label="Progress"><i style="width:${pct}%"></i></div>
     ${me.submitted ? `<p class="lead"><b>We have your links.</b> Now keep your Lumez link in your bio until Monday 25 January 2027. Winners are announced by the end of January.</p><p>You have <b>${1 + (+me.extra || 0)}</b> ${me.extra ? "entries" : "entry"} in the draw.</p>` : `<ul class="todo">
     <li>${tickBtn("account","Mark account as opened")}<div><b>Open your free Lumez creator account</b><p>The page says Welcome back. Press <b>Create account</b> at the bottom, then add your channel name, your email and a password. After that, choose your most viewed animated video.</p><p><b>Lumez will email you from their own site. When you finish there, come back to this portal to submit.</b></p><a class="btn" href="${C.lumezSignup}" target="_blank" rel="noopener">Create my Lumez account</a></div></li>
     <li>${tickBtn("bio","Mark bio link as added")}<div><b>Put your Lumez link in your bio</b><p>It looks like lumez.app/yourname, and it is in the email Lumez sends you. Add it on TikTok, Instagram or YouTube, and keep it there for at least 4 weeks.</p></div></li>
@@ -145,5 +154,6 @@ function alertLine(t) { const e = $("#pbody .err"); if (e) e.textContent = t; }
 // Coming back
 const m = location.hash.match(/^#k=([\w-]{20,60})$/);
 if (m) { key = m[1]; store.set(KEY, key); history.replaceState(null, "", location.pathname + location.search); } else if (!demo) key = store.get(KEY);
-if (key && !demo) call("get").then(r => show(r.me)).catch(e => { if (/link/i.test(e.message)) { store.set(KEY, null); key = null; if (m) openLogin("", e.message); } });
+if (key && !demo) call("get").then(r => show(r.me)).catch(e => { if (/link/i.test(e.message)) { store.set(KEY, null); key = null; if (m) openLogin("", e.message); else watch(); } });
+if (location.hash === "#watch" || !key || demo) watch();
 })();
