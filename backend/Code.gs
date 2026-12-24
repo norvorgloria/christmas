@@ -3,13 +3,16 @@
 const SITE = 'https://norvorgloria.github.io/christmas/';
 const ADMIN = 'admin@glorianorvor.com';
 const API = 'https://script.google.com/macros/s/AKfycbzItMRW8363RkmlbHDTXYFsNtg2GhESddYD1M2DNd9COfQZ6cgmaT9runkyA5MdfMH4Mg/exec';
+const LUMEZ = 'https://lumez.app/creator/login';
 const DEADLINE = new Date('2026-12-28T18:00:00Z');
 const HEAD = ['Joined','Email','Name','WhatsApp','Creator','Account','Bio','Shares','Lumez link','Profile link','Submitted','Code','Invited by','Key','Reminders','Stopped','WhatsApp nudge','Extra profiles','Extra entries','Checked 25 January'];
 const COL = HEAD.reduce((o, h, i) => (o[h] = i, o), {});
 const REMINDERS = [
+  ['r0','2026-12-25T09:00:00Z'], // only for creators without a Lumez account
   ['r1','2026-12-25T18:00:00Z'], ['r2','2026-12-26T09:00:00Z'], ['r3','2026-12-27T09:00:00Z'],
   ['r4','2026-12-27T18:00:00Z'], ['r5','2026-12-28T09:00:00Z'], ['r6','2026-12-28T15:00:00Z']];
 const COPY = {
+  r0: ['Create your free Lumez account today', 'You have joined the challenge. The next step is your free Lumez account, and you can do it today.'],
   r1: ['Your Christmas entry is waiting', 'You joined the challenge, and your entry is not finished yet.'],
   r2: ['Have you done this yet?', 'A small job for today. It is easier now than on the last afternoon.'],
   r3: ['One day left after today', 'The challenge closes tomorrow, Monday, at 6 PM GMT.'],
@@ -101,17 +104,19 @@ function nudge_(sh, row, r) {
 }
 
 // Emails
-function mail_(r, subject, paras, button) {
+function mail_(r, subject, paras, button, lumez) {
   const link = SITE + '#k=' + r[COL.Key], stop = API + '?stop=' + r[COL.Key];
   const first = String(r[COL.Name]).replace(/^'/, '').split(' ')[0], hi = first ? 'Hi ' + first + ',' : 'Hey friend,';
-  const text = [hi].concat(paras, button + ': ' + link, 'Gloria', 'Stop these reminders: ' + stop).join('\n\n');
+  const text = [hi].concat(paras, lumez ? ['Create my Lumez account: ' + LUMEZ, 'When you finish, come back to your portal and submit your links.'] : [], button + ': ' + link, 'Gloria', 'Stop these reminders: ' + stop).join('\n\n');
   const html = '<div style="font:17px/1.6 Arial,sans-serif;color:#161616;max-width:560px"><p>' + html_(hi) + '</p>' + paras.map(p => '<p>' + html_(p) + '</p>').join('') +
+    (lumez ? '<p style="margin:26px 0 14px"><a href="' + LUMEZ + '" style="background:#161616;color:#ffffff;font-weight:bold;text-decoration:none;padding:15px 24px;border-radius:10px;display:inline-block">Create my Lumez account</a></p><p>When you finish, come back to your portal and submit your links.</p>' : '') +
     '<p style="margin:26px 0"><a href="' + link + '" style="background:#FFCE1F;color:#161616;font-weight:bold;text-decoration:none;padding:15px 24px;border-radius:10px;display:inline-block">' + html_(button) + '</a></p><p>Gloria</p>' +
     '<p style="font-size:13px;color:#5b6480">This link is private to you. You joined the AI Creator Christmas Challenge, run by Gloria Norvor. <a href="' + stop + '" style="color:#5b6480">Stop these reminders</a></p></div>';
   MailApp.sendEmail({ to: r[COL.Email], subject, body: text, htmlBody: html, name: 'Gloria Norvor', replyTo: ADMIN });
 }
+const HOW = 'Do you need a Lumez account? It is free. The button below opens their login page. Press Create account at the bottom, then choose where you post and add your channel name, your email and a password.';
 function mailSafe_(fn) { try { fn(); } catch (e) { console.error(e); } }
-function welcome_(r) { mail_(r, 'You are in. Here is your portal', ['I am so glad you joined the AI Creator Christmas Challenge.', 'This button opens your own portal. Keep this email, because it is how you come back to submit your links.', 'When you open your Lumez account, Lumez will send you a separate email that leads to their site. Follow their steps, then come back here and submit your links.', 'Everything closes on Monday 28 December at 6 PM GMT.'], 'Open my portal'); }
+function welcome_(r) { mail_(r, 'You are in. Here is your portal', ['I am so glad you joined the AI Creator Christmas Challenge.', 'This button opens your own portal. Keep this email, because it is how you come back to submit your links.', 'When you open your Lumez account, Lumez will send you a separate email that leads to their site. Follow their steps, then come back here and submit your links.', 'Everything closes on Monday 28 December at 6 PM GMT.', HOW], 'Open my portal', true); }
 function sendLink_(r) {
   const c = CacheService.getScriptCache(), k = 'l' + r[COL.Key]; if (c.get(k)) return; c.put(k, '1', 300);
   mailSafe_(() => mail_(r, 'Your portal link', ['Here is the link to your challenge portal.'], 'Open my portal'));
@@ -130,7 +135,7 @@ function remind(now) {
   const lock = LockService.getScriptLock(); if (!lock.tryLock(5000)) return;
   let list; const sh = sheet_();
   try { list = pick_(rows_(sh), due[0], now); list.forEach(x => sh.getRange(x.row, COL.Reminders + 1).setValue(x.sent)); SpreadsheetApp.flush(); } finally { lock.releaseLock(); }
-  list.forEach(x => mailSafe_(() => { const m = message_(x.r, due[0]); mail_(x.r, m[0], m[1], m[2]); }));
+  list.forEach(x => mailSafe_(() => { const m = message_(x.r, due[0]); mail_(x.r, m[0], m[1], m[2], m[3]); }));
 }
 /** Two short notes after the deadline, so finished entrants keep the link in their bio. */
 function keep_(now) {
@@ -147,6 +152,7 @@ function pick_(all, id, now) {
   return all.map((r, i) => ({ r, row: i + 1 })).slice(1).filter(({ r }) => {
     if (!r[COL.Email] || r[COL.Stopped] || r[COL.Submitted]) return false;
     if (String(r[COL.Reminders]).split(',').includes(id)) return false;
+    if (id === 'r0' && (!r[COL.Name] || !yes_(r[COL.Creator]) || yes_(r[COL.Account]))) return false;
     if (id !== 'r6' && now - new Date(r[0]) < 6 * 36e5) return false;
     return !(r[COL.Name] && !yes_(r[COL.Creator]) && String(r[COL.Shares]).split(',').filter(Boolean).length >= 5);
   }).slice(0, Math.max(0, MailApp.getRemainingDailyQuota() - 50)).map(x => ({ ...x, sent: String(x.r[COL.Reminders]).split(',').filter(Boolean).concat(id).join(',') }));
@@ -155,7 +161,8 @@ function message_(r, id) {
   const c = COPY[id];
   if (!r[COL.Name]) return [c[0], [c[1], 'You left your email but have not opened your portal yet. It takes two quick questions.'], 'Finish joining'];
   if (!yes_(r[COL.Creator])) return [c[0], [c[1], 'You chose to win by sharing. Send your personal link to creators you know, and if one of them wins, you win too.'], 'Share my link'];
-  const next = !yes_(r[COL.Account]) ? 'Your next step is to open your free Lumez creator account.' : !yes_(r[COL.Bio]) ? 'Your next step is to put your Lumez link in your bio.' : 'You only have to paste your two links and press submit.';
+  if (!yes_(r[COL.Account])) return [c[0], [c[1], HOW, 'Have you already created it? Open your portal and tick the first step.'], 'Open my portal', true];
+  const next = !yes_(r[COL.Bio]) ? 'Your next step is to put your Lumez link in your bio.' : 'You only have to paste your two links and press submit.';
   return [c[0], [c[1], next], 'Finish my entry'];
 }
 function doGet(e) {
